@@ -1,6 +1,6 @@
 # Plan shape
 
-Use this when writing a plan document. Scale it to the work: a two-slice change can fit on one screen. Leave a section out only when it has nothing to say, and say so in one line. Security, Flow and Approval are always required.
+Use this when writing a plan document. Scale it to the work: a two-slice change can fit on one screen. Leave a section out only when it has nothing to say, and say so in one line. Security, Flow and Approval are always required, and Decisions during build is always present, empty at approval.
 
 ## Section list
 
@@ -37,6 +37,17 @@ Status: proposed, awaiting approval. Source of agreement: <spec path or decision
 
 ## Approval
 <What approving this plan authorizes; what stays outside it.>
+
+## Decisions during build
+<Empty at approval. The builder adds one dated line per call, when the call is made.>
+
+### Interpretations
+
+### Deviations
+
+### Tradeoffs
+
+### Open questions
 ```
 
 ## Slice rules
@@ -74,3 +85,5 @@ When the work touches none of these (prose, a rename, a local script with no out
 ## After approval
 
 The approved plan is the record. Implementation reads it; it does not get rewritten to match the build. If the build reveals a material change, note the proposed change and ask the user before treating it as approved.
+
+The one section the builder writes is **Decisions during build**. An ambiguous line read one way goes under Interpretations; a departure from the plan, and why, under Deviations; a pick between options under Tradeoffs; something to confirm before the next slice under Open questions. One line per call, `- <YYYY-MM-DD>: <the call>; <why, in one sentence>`, written when the call is made and committed with that slice (a call made after the slice's code commit goes in that slice's record commit), never reconstructed at the end. A material change still needs the user's decision before it counts as approved; its line records that it was raised and what was answered. A small one-card job with no plan file keeps its calls in the card. The Check that follows reads this section first.

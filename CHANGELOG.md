@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.0 (2026-12-03)
+
+Three small changes drawn from a study of AWS's AI-DLC workflows, so a fresh Check chat sees the builder's calls, a correction made mid-build is not lost, and a throwaway proof has a size of its own. aym-skills, aym-story and aym-lab move to 0.7.0; aym-gtm is unchanged and stays at 0.6.1.
+
+### New
+
+- **Decisions during build.** Every plan now ends with a `## Decisions during build` section, empty at approval, with four headings: Interpretations, Deviations, Tradeoffs, Open questions. implement-this writes one dated line there at the moment it reads an ambiguous line one way, departs from the plan, picks between options or finds something to confirm, before the slice's commit, so the commit carries it. A plan approved before 0.7.0 gets the empty section added once. Small one-card jobs with no plan file keep their calls in the card. The Check paste line now reads "against <plan>, including its Decisions during build section".
+- **Keep that offer.** When a phase included a correction to how the agent works (a change to its method or rules, not a one-off fix to the work and not an answer to a check's own question), the stop card adds one line: `Keep that: You asked me to X. Keep that for next time? (yes / no)`, once per correction. A yes is the explicit request learn-from-work needs; it still writes a reviewable candidate and never a rule or a skill edit. If aym-lab is not installed the card says so.
+- **A standing-rule check in learn-from-work.** Before saving, the skill reads the house rules, the user's standing instructions and the owning project's rules file. A lesson that contradicts a line in any of them is rejected with the line quoted and three ways out: revise it, drop it, or change the rule as its owner's separate job. Stricter or narrower than the rule is not a contradiction.
+- **Spike size.** work-my-way's Size the job gains a fourth row for one "can this even work?" question: state the question and a two-line plan in the card, build on a scratch branch of the repository (the house rules' one named exception to keeping scratch work outside it; the branch never merges), or in the scratch folder when the question needs no repository code, and report the answer with its evidence. Stops after each phase stay on. No plan file, no Check and no Ship, because nothing ships; a yes restarts the real build at Clarify as substantial work. Anything you plan to keep is not a spike. "Can this even work?" now routes to Clarify.
+
+### Library
+
+- The AI-DLC study (`library/dissections/awslabs-aidlc-workflows/dissection.md`, MIT-0 source at commit `3fa4f7c`) adds six proposed mechanics, all review pending: a build diary of judgment calls, a once-only offer to keep a correction, a rule gate that rejects a narrower rule contradicting broader policy, a throwaway spike that restarts the real build, learned rules kept beside the method, and keep, modify or redo at a gate. Two items were seen and deferred: a hook that blocks building before plan approval, and source tags on spec claims.
+
+### Checks
+
+- Each change was exercised by fresh workers following the source files: a two-slice build whose planted ambiguities landed in the plan's section inside the slice commits (the old skill with the old plan shape left the plan untouched), a one-card fix that created no section, a mixed transcript that produced exactly one Keep that line, a contradicting lesson rejected with the rule quoted beside a stricter one that was kept, and a feasibility question sized as a spike beside a keeper that was not. Three independent checks in fresh chats passed; the last at `1b49d77` with no findings.
+
 ## 0.6.1 (2026-10-26)
 
 - One rule for who checks: every substantial job (code, research, writing, data, a skill) ends with its Check in a fresh chat or the other tool, labelled independent. A helper the working chat starts is labelled "helper review" and never counts as independent; the chat that did the work labels its own look self-review. check-this, the task contract, build-skill, learn-from-work and dissect-this now all say the same thing. Skills in the other plugins that end a substantial job (the GTM skills, blog-it, create-my-portfolio, test-my-knowledge, build-skill, dissect-this, learn-from-work) carry the rule in their own "Independent check" section, and "run all phases" now stops before Check. The rule applies to substantial runs only (files you'll rely on, send from or share); explain-it-my-way, install-check and pressure-test-my-skills say in one line why they need no separate check.

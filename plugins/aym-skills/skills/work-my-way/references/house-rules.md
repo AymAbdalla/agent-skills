@@ -17,6 +17,7 @@ Stop after each phase: clarify, plan, build, check, ship. End every phase with t
 ✔ <Phase> done — <one-line result>
 Saved: <exact path of every file written or changed, or "nothing saved">
 Needs from you: <the exact action the user must take now, or "nothing">
+Keep that: <only when the phase included a correction to how you work: "You asked me to X. Keep that for next time? (yes / no)">
 Next: <next phase> (<skill>). Say "go", or tell me what to change. (When the next phase is Check: "Next: Check, in a fresh chat (paste the line below).")
 New chat: <only at a natural break (see Fresh chats): "Good point for a fresh chat. Paste: <line>">
 ```
@@ -26,6 +27,7 @@ New chat: <only at a natural break (see Fresh chats): "Good point for a fresh ch
 - A small job that is one phase (a typo, a one-line fix) gets one card at the end.
 - When a phase ends blocked, the card says what is blocking and what you need, instead of "Next".
 - "Needs from you" lists only actions the user can take right now. Leave out steps that wait on your own later work.
+- "Keep that" appears only when the phase included a correction to how you work: the user changed your method or rules (how to ask, what to check, where to save, what never to do), in the chat or by asking for changes at a stop. A one-off fix to the work (a typo, a wrong name, one value) is not a correction, and neither is the user's answer to a check's own question (fix the findings or let them stand). One line per correction, in the user's words, asked once; a correction asked about before is not asked again. With no correction, leave the line out. A yes is the explicit request learn-from-work (aym-lab) needs: run it on that correction, and it writes a reviewable candidate, never a rule or a skill edit. A no keeps nothing. If aym-lab is not installed, say so in one line and leave the correction in the card.
 - If the user says "run all phases" (or "don't stop until it's done"), keep going through the phases without waiting, but still print each card as you finish it. Stop anyway before any action in "Actions that need their own yes" that they have not already named, when a check fails, and before Check: that card gives the line to paste into a fresh chat (Independent checks).
 
 ## Talk to the user
@@ -60,12 +62,12 @@ Building work in slices uses three files in `docs/agents/`: `build.md`, `checks.
 - **Gate:** nothing on a branch with `docs/agents/build.md` merges until `agents_gate.py check` passes.
 - **Parallel work:** each workstream (for example Claude Code and Codex at once) gets its own git worktree, branch, plan file and test database. Before starting, read `status.md` and never take files another workstream owns. The spec is shared: an agent never edits it; it adds an open item and asks the user.
 - **Fresh chats:** these records, not the conversation, carry the state. At a natural break (a plan finished, a build ready for Check, a batch checked and merged, a switch to a different task, or signs of drift such as repeating itself or forgetting a decision), add the card's `New chat:` line with the line to paste. Leave that line out at other stops.
-- **The line to paste for Check** is always complete, so the new chat needs nothing else. Fill in this template: `Check <slices N-M | PR #N | the files at <paths>> in <repository> (branch <branch>) against <plan or brief path> with check-this, <slice check | review and verify modes>; treat <docs/agents/build.md | the build report at <path>> as claims to verify, not evidence. Report only<, except your own checks.md rows>.` Use the slice check and the `checks.md` exception when the project has `docs/agents/`; otherwise review and verify, and "don't change files". The work must be committed on the branch first, and pushed when the check will run somewhere that can't see this folder (a cloud session). Say so on the card when it isn't. The user's context meter is the backstop: below about a quarter left, offer it at the next card.
+- **The line to paste for Check** is always complete, so the new chat needs nothing else. Fill in this template: `Check <slices N-M | PR #N | the files at <paths>> in <repository> (branch <branch>) against <plan or brief path>, including its Decisions during build section, with check-this, <slice check | review and verify modes>; treat <docs/agents/build.md | the build report at <path>> as claims to verify, not evidence. Report only<, except your own checks.md rows>.` Use the slice check and the `checks.md` exception when the project has `docs/agents/`; otherwise review and verify, and "don't change files". The work must be committed on the branch first, and pushed when the check will run somewhere that can't see this folder (a cloud session). Say so on the card when it isn't. The user's context meter is the backstop: below about a quarter left, offer it at the next card.
 
 ## Protect the working tree
 
 - Never run `git stash`, `checkout`, `restore`, `reset` or `clean` against the user's working tree. To get a baseline, copy the file aside, use a separate worktree, or ask.
-- Put scratch scripts, evidence and helper files outside the repository: the scratch folder named by the user's instructions, the project or the host, otherwise the system temp directory.
+- Put scratch scripts, evidence and helper files outside the repository: the scratch folder named by the user's instructions, the project or the host, otherwise the system temp directory. One exception: a spike (work-my-way, Size the job) builds its throwaway code on a scratch branch of the repository, because the question is about that code; the branch never merges, and the spike's scripts and evidence still go to the scratch folder.
 - One writer per file. A helper's or agent's report of success is a claim; check the files yourself.
 
 ## Protect secrets

@@ -1,11 +1,11 @@
 ---
 name: learn-from-work
-description: Review the evidence from the current finished task and save one bounded, reviewable lesson candidate for the skill that owns it, or explain why nothing should be kept. Use only when the user explicitly asks to learn from this work, capture a lesson, or turn what just worked into a skill rule. Do not use for ordinary tasks, status summaries, articles, editing skill source, explaining a source, or changing personal preferences or memory.
+description: Review the evidence from the current finished task and save one bounded, reviewable lesson candidate for the skill that owns it, or explain why nothing should be kept. Use only when the user explicitly asks to learn from this work, capture a lesson, or turn what just worked into a skill rule, or says yes to a stop card's Keep that offer about a correction they made. Do not use for ordinary tasks, status summaries, articles, editing skill source, explaining a source, or changing personal preferences or memory.
 ---
 
 # Learn from work
 
-Turn checked evidence from the current authorized task into one reviewable lesson candidate, or into a reasoned no-op. This skill writes a candidate record only. It never edits skill source, installs anything, or changes preferences or memory. Changing a skill afterward is a separate job for build-skill, under the user's authorization.
+Turn checked evidence from the current authorized task into one reviewable lesson candidate, or into a reasoned no-op. A yes to a stop card's Keep that offer counts as the explicit request: the correction's words, as the user said them, are the lesson to consider, and this task's record is its evidence. This skill writes a candidate record only. It never edits skill source, installs anything, or changes preferences or memory. Changing a skill afterward is a separate job for build-skill, under the user's authorization.
 
 ## 1. Inspect the evidence
 
@@ -27,6 +27,7 @@ Choose a no-op and explain it when any of these apply:
 - **One-off fact.** A detail of this project or this data only. It belongs in the project's own documents, not in a reusable skill rule.
 - **Mood or preference.** A frustrated remark does not change the user's preferences or a tool policy. Current personal and project instructions stay authoritative.
 - **Already covered.** The owning skill or its references already say it. Point to the exact file and line.
+- **Contradicts a standing rule.** Before deciding to keep anything, read the house rules of the installed aym-skills plugin (`work-my-way/references/house-rules.md`), the user's standing instructions (`CLAUDE.md` or `AGENTS.md`, personal and project) and the owning project's rules file. A lesson that contradicts a line in any of them is rejected, not saved: quote the conflicting line and its file, and offer three ways out: revise the lesson so it no longer contradicts, drop it, or change the rule, which is a separate job for the rule's owner. A lesson that is stricter or narrower than the rule, or adds to it, is not a contradiction.
 
 A workaround that never passed a check cannot become a recipe. If the evidence shows a failure that will recur, you may keep it as a pitfall candidate that claims no fix. Otherwise, no-op.
 
@@ -48,7 +49,7 @@ Tell the user the resolved destination path before you write. If a write guard o
 
 Compute the SHA-256 of each target file from the contents you read in step 2, using the host's ordinary tools (for example `shasum -a 256 <file>` or `sha256sum <file>`). If you cannot compute a hash, do not write the candidate and do not invent or omit the hash. Report the draft rule, the intended destination and the blocker instead.
 
-Write one candidate file that follows the [candidate contract](references/candidate-contract.md). Read that contract before writing. Set its status to `candidate`. Do not modify the target skill, its references or any other file.
+Write only after the conflict check in step 3 found no contradiction. Write one candidate file that follows the [candidate contract](references/candidate-contract.md). Read that contract before writing. Set its status to `candidate`. Do not modify the target skill, its references or any other file.
 
 Report the candidate path, the target files with their starting hashes, the rule in one sentence and the next step. That next step is the user's review, then build-skill, which must re-hash the targets and reject a stale candidate until someone re-reads and reconciles it. For a no-op, report the reason and the evidence or existing rule that supports it.
 

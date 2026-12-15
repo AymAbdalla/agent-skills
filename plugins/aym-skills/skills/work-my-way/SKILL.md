@@ -13,7 +13,7 @@ First read [house rules](references/house-rules.md). They apply to every phase: 
 
 | The user says… | Phase | Skill (mode) |
 | --- | --- | --- |
-| a vague idea, "clarify", "scope", "think through" | Clarify | this skill (below) |
+| a vague idea, "clarify", "scope", "think through", "can this even work?" | Clarify | this skill (below) |
 | "write the spec", "plan it", "review this plan" | Plan | `plan-this` (spec / plan / review) |
 | "build it", "implement the plan", "add tests" | Build | `implement-this` (build / tests) |
 | "it's broken", "failing", "flaky", "slow" | Debug | `debug-this` |
@@ -32,8 +32,9 @@ When the request names no phase, start at the earliest one that is not settled y
 ## Size the job
 
 - **Small and clear:** a typo, a rename with no callers, a one-line fix with an obvious check. Do it, run the check, and end with one card. No interview, no plan document.
-- **Substantial:** follow the phases in order (Clarify → Plan → Build → Check → Ship) and stop after each. Build needs an approved plan. Approval covers the plan's scope; a material change needs the user's decision again. When the work is built in slices, keep the agent records the house rules describe. Check always runs in a fresh chat, not in the one that built the work: the Build card's Next line names Check in a new chat and gives the line to paste, for example `Read AGENTS.md and docs/agents/, then check slices 1-3 with check-this.`
+- **Substantial:** follow the phases in order (Clarify → Plan → Build → Check → Ship) and stop after each. Build needs an approved plan. Approval covers the plan's scope; a material change needs the user's decision again. When the work is built in slices, keep the agent records the house rules describe. Check always runs in a fresh chat, not in the one that built the work: the Build card's Next line names Check in a new chat and gives the line to paste, filled in from the house rules' Check template, for example `Check slices 1-3 in <repository> (branch <branch>) against <plan path>, including its Decisions during build section, with check-this, slice check; treat docs/agents/build.md as claims to verify, not evidence. Report only, except your own checks.md rows.`
 - **Research, writing or review:** run that job, verify it by its own standard, and stop. When it is substantial (more than a quick answer: a report, a ranked list, a set of documents), its Check runs in a fresh chat too, with the paste line from the house rules. A check-this report is itself a check and needs no further one.
+- **Spike (throwaway proof):** one "can this even work?" question whose answer is cheaper to build than to argue. State the one question and a two-line plan in the card, build on a scratch branch of the repository (the house rules' one exception to keeping scratch work outside it, because the question is about that code; the branch never merges), or in the scratch folder when the question needs no repository code, and report the answer with its evidence. Each card names where the spike code lives. Stops after each phase stay on: one card with the question and the plan, one card with the answer. No plan file, no Check and no Ship, because nothing ships. A yes restarts the real build at Clarify as substantial work; spike code never ships as is. Anything you plan to keep is not a spike.
 
 For multi-session work, a substantial handoff or a review of settled changes, read the [task contract](references/task-contract.md) and carry its fields in the project's existing documents.
 

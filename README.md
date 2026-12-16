@@ -1,12 +1,13 @@
 # agent-skills
 
-Three plugins of agent skills for Claude Code and Codex. Describe the job in plain words, and the skills plan, build, check and ship it one phase at a time, stopping after each phase so you stay in charge. Nothing commits, pushes, deploys, installs or sends unless you ask for that action.
+Four plugins of agent skills for Claude Code and Codex. Describe the job in plain words, and the skills plan, build, check and ship it one phase at a time, stopping after each phase so you stay in charge. Nothing commits, pushes, deploys, installs or sends unless you ask for that action.
 
 | Plugin | What it is for | Skills |
 | --- | --- | --- |
 | [aym-skills](plugins/aym-skills/) | The daily build loop | `work-my-way`, `plan-this`, `implement-this`, `debug-this`, `check-this`, `ship-this`, `handoff-this` |
 | [aym-story](plugins/aym-story/) | Explanations, quizzes and write-ups | `explain-it-my-way`, `test-my-knowledge`, `blog-it`, `create-my-portfolio` |
 | [aym-lab](plugins/aym-lab/) | Building and testing skills | `dissect-this`, `build-skill`, `pressure-test-my-skills`, `learn-from-work`, `install-check` |
+| [aym-design](plugins/aym-design/) | Glossy, layered web pages, checked in a real browser | `make-it-glossy` |
 
 Each plugin folder has its own README with what every skill does.
 
@@ -19,6 +20,7 @@ Claude Code:
 /plugin install aym-skills@aymabdalla
 /plugin install aym-story@aymabdalla
 /plugin install aym-lab@aymabdalla
+/plugin install aym-design@aymabdalla
 ```
 
 Install only the plugins you want. On Claude Code 2.1.275 or later, one line per plugin also works, for example `/plugin install aym-skills --marketplace AymAbdalla/agent-skills`. Run a skill directly with `/aym-skills:work-my-way`, `/aym-story:blog-it` and so on.
@@ -67,6 +69,8 @@ The helper scripts have unit tests. From the repository root, with Python 3 (che
 ```
 python3 -m unittest discover -s tests -p "test_*.py"
 ```
+
+`tests/test_design_make_it_glossy.py` covers `make-it-glossy`'s scripts. Two of its tests need Node, and four browser tests run only when `PLAYWRIGHT_FROM` points at a project that has the `playwright` package; without them, those tests are skipped.
 
 Three skills also carry their own tests in a `tests/` folder inside the skill: `build-skill`, `pressure-test-my-skills` and `test-my-knowledge`. The `build-skill` tests need `BUILD_THIS_TEST_TMP` set to an existing scratch folder.
 

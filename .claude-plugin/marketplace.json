@@ -4,26 +4,32 @@
     "name": "Ayman Abdalla"
   },
   "metadata": {
-    "description": "Three plugins for AI-assisted work in Claude Code and Codex: a daily build loop that stops after every phase, explanations and write-ups, and skill building."
+    "description": "Four plugins for AI-assisted work in Claude Code and Codex: a daily build loop that stops after every phase, explanations and write-ups, skill building, and glossy web pages."
   },
   "plugins": [
     {
       "name": "aym-skills",
       "source": "./plugins/aym-skills",
       "description": "A daily build loop: describe the job, and work-my-way runs clarify, plan, build, check and ship one phase at a time, stopping after each.",
-      "version": "0.7.0"
+      "version": "0.8.0"
     },
     {
       "name": "aym-story",
       "source": "./plugins/aym-story",
       "description": "Turn finished work into understanding and stories: plain-English explanations, practice quizzes, blog articles and portfolio cases.",
-      "version": "0.7.0"
+      "version": "0.8.0"
     },
     {
       "name": "aym-lab",
       "source": "./plugins/aym-lab",
       "description": "Build and improve agent skills: dissect how a system works, build a skill, pressure-test it, and capture lessons from finished work.",
-      "version": "0.7.0"
+      "version": "0.8.0"
+    },
+    {
+      "name": "aym-design",
+      "source": "./plugins/aym-design",
+      "description": "Build web pages with a glossy, layered, lightly animated look: a palette from one hue, isometric plate graphics, pinned labels, one-time entrances and a light line, with reduced-motion handling and a browser check.",
+      "version": "0.8.0"
     }
   ]
 }

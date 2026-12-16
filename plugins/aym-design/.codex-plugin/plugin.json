@@ -1,0 +1,11 @@
+{
+  "name": "aym-design",
+  "version": "0.8.0",
+  "description": "Build web pages with a glossy, layered, lightly animated look: a palette from one hue, isometric plate graphics, pinned labels, one-time entrances and a light line, with reduced-motion handling and a browser check.",
+  "author": {
+    "name": "Ayman Abdalla"
+  },
+  "repository": "https://github.com/AymAbdalla/agent-skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

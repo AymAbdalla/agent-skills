@@ -1,0 +1,88 @@
+/* make-it-glossy motion base. Copy into the project, then edit the numbers.
+
+   House rules for motion:
+   - Motion explains something (how the layers fit, where data flows). No decoration-only loops.
+   - The entrance plays once.
+   - At most one endless loop on screen, and it pauses when scrolled out of view.
+   - Visitors who ask their device for reduced motion get the finished page, still.
+
+   Everything that moves sits inside "no-preference", and the "reduce" block at the
+   bottom turns off anything that slipped through. */
+
+:root {
+  --rise-time: 900ms;
+  --rise-stagger: 110ms;
+  --rise-base: 34px;   /* how far the first layer travels */
+  --rise-step: 26px;   /* extra travel for each layer above it */
+  --trace-time: 3.6s;
+  --lift-time: 220ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. One-time entrance. Put class "rise" on each layer and set --i: 0, 1, 2...
+        Higher layers start further away, so the stack seems to settle into place.
+        Uses the `translate` property, not `transform`, so it adds to an SVG group's
+        own transform="translate(...)" instead of replacing it. */
+  .rise,
+  .iso-plates.rise-stack .plate {
+    --rise-from: calc(var(--rise-base) + var(--i, 0) * var(--rise-step));
+    animation: glossy-rise var(--rise-time) var(--ease-out-soft, cubic-bezier(0.2, 0.75, 0.25, 1)) both;
+    animation-delay: calc(var(--i, 0) * var(--rise-stagger));
+  }
+
+  /* 2. Light line. The path needs pathLength="200" and a dash plus gap that add to 200
+        (iso_plates.py writes 14 + 186), so one cycle moves exactly one full length. */
+  .trace {
+    animation: glossy-trace var(--trace-time) linear infinite;
+    animation-delay: calc(var(--rise-time) + 4 * var(--rise-stagger));
+  }
+  .is-active .trace { animation-duration: calc(var(--trace-time) / 2); }
+  .is-offscreen .trace { animation-play-state: paused; }
+
+  /* 3. Cards lift a little on hover or keyboard focus. */
+  .lift {
+    transition: translate var(--lift-time) ease-out, box-shadow var(--lift-time) ease-out;
+  }
+  .lift:hover,
+  .lift:focus-within {
+    translate: 0 -3px;
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+/* 4. Sections fade up as they scroll in, only where the browser supports scroll timelines.
+      Elsewhere they simply show. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: glossy-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+  }
+}
+
+@keyframes glossy-rise {
+  from { opacity: 0; translate: 0 var(--rise-from, 34px); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes glossy-trace {
+  to { stroke-dashoffset: -200; }
+}
+
+@keyframes glossy-fade-up {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* 5. The off switch. Finished page, nothing moving. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

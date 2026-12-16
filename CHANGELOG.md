@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 (2026-12-16)
+
+A new plugin, aym-design, with one skill, make-it-glossy. It ships in the agent-skills copy beside aym-skills, aym-story and aym-lab, and all four move to 0.8.0 together (aym-lab's library gains nine entries). aym-gtm moves to 0.7.0 on its own line and ships in gtm-engine with a connected demo of all ten GTM skills and the fixes it found; gtm-engine's changelog has the details.
+
+### New
+
+- **aym-design: make-it-glossy.** Builds or restyles a web page with a glossy, layered, lightly animated look. `make_theme.py` makes every color from one hue in OKLCH and refuses a theme whose text fails 4.5:1 on the surfaces text may sit on. `iso_plates.py` draws a stack of isometric plates as inline SVG with label anchors. `motion-base.css` gives a one-time entrance, at most one light line that pauses off-screen, and a global off switch for reduced motion. `check_page.mjs` checks the page in Chromium and WebKit at five widths with motion on and off: sideways scroll, errors, motion that keeps running under reduced motion (CSS animations and script changes), the loop budget and labels that leave the graphic. `tests/test_design_make_it_glossy.py` covers the scripts; its four browser tests run only when `PLAYWRIGHT_FROM` points at a project with the `playwright` package.
+
+### Library
+
+- The study of the portfolio site's visual design (`library/dissections/aymabdalla-site-visual-design/dissection.md`) adds nine proposed mechanics, all review pending: a single-hue palette with tinted shadows, tight display type with mono labels, labels locked to an illustration, an isometric SVG plate stack, a one-shot staggered entrance, a dash-offset flow trace, CSS playback driven by a state class, motion that is opt-in with a global off switch, and an overflow check across widths.
+
 ## 0.7.0 (2026-12-03)
 
 Three small changes drawn from a study of AWS's AI-DLC workflows, so a fresh Check chat sees the builder's calls, a correction made mid-build is not lost, and a throwaway proof has a size of its own. aym-skills, aym-story and aym-lab move to 0.7.0; aym-gtm is unchanged and stays at 0.6.1.
